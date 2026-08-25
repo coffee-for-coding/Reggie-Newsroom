@@ -1,0 +1,18 @@
+# Secrets — never commit. .env holds live API keys and the Postgres connection string.
+.env
+.env.local
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build output
+dist/
+web/dist/
+
+# Scratch / local run artefacts
+scratch-*.ts
+.rid
+*.log

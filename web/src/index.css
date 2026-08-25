@@ -1,0 +1,1722 @@
+/* Dark theme layered on top of Bootstrap. Bootstrap supplies layout, grid, buttons, cards and
+   the collapse/navbar behaviour; these variables recolor it for the newsroom look. */
+:root,
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0a0d14;
+  --bs-body-color: #d8dce6;
+  --bs-border-color: #1c212c;
+  --bs-primary: #6ea8fe;
+  --bs-primary-rgb: 110, 168, 254;
+  --bs-secondary-color: #8b93a7;
+  --bs-emphasis-color: #f2f4f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #0a0d14;
+  color: #d8dce6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+.text-muted {
+  color: #8b93a7 !important;
+}
+
+/* ---------- Navbar ---------- */
+
+.app-navbar {
+  background: #0d111a;
+  border-bottom: 1px solid #1c212c;
+  flex-shrink: 0;
+}
+
+.app-wordmark {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #f2f4f8;
+  white-space: nowrap;
+}
+
+/* Scoped to the separator: the wordmark now wraps its two responsive variants in spans, and a
+   bare `.app-wordmark span` would tint those blue as well. */
+.app-wordmark .wm-sep {
+  color: #6ea8fe;
+}
+
+.btn-icon {
+  background: #10141f;
+  border: 1px solid #1c212c;
+  color: #9aa2b2;
+}
+
+.btn-icon:hover:not(:disabled) {
+  color: #6ea8fe;
+  border-color: #2c4870;
+  background: #141925;
+}
+
+.navbar-toggler {
+  border-color: #1c212c;
+  color: #9aa2b2;
+  padding: 2px 8px;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.live-pill.fresh {
+  background: rgba(126, 231, 135, 0.12);
+  color: #7ee787;
+  border: 1px solid #235c31;
+}
+
+.live-pill.stale {
+  background: rgba(255, 209, 102, 0.12);
+  color: #ffd166;
+  border: 1px solid #5c4a1c;
+}
+
+.badge-region {
+  background: rgba(255, 255, 255, 0.06);
+  color: #9aa2b2;
+  border: 1px solid #232838;
+}
+
+.stat-value {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  color: #6ea8fe;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6c7688;
+}
+
+.spin {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Layout + resizable panel ---------- */
+
+/* MapPanel renders its own .map-panel inside App's wrapper, so this must carry full height —
+   without it the nested Leaflet container collapses and no tiles render. */
+.map-panel {
+  min-width: 0;
+  height: 100%;
+  position: relative;
+}
+
+.right-panel {
+  background: #0b0f17;
+  border-left: 1px solid #1c212c;
+  flex-shrink: 0;
+}
+
+.panel-divider {
+  width: 6px;
+  cursor: col-resize;
+  background: #10141f;
+  border-left: 1px solid #1c212c;
+  border-right: 1px solid #1c212c;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.panel-divider:hover {
+  background: #2c4870;
+}
+
+.panel-empty-icon {
+  font-size: 2rem;
+  color: #2c3446;
+}
+
+.panel-region-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6c7688;
+}
+
+.panel-country-name {
+  color: #f2f4f8;
+  font-weight: 700;
+}
+
+/* ---------- Article rows (Google-News style) ---------- */
+
+.article-row + .article-row {
+  border-top: 1px solid #161b26;
+}
+
+.article-source {
+  font-size: 12px;
+  color: #9aa2b2;
+  font-weight: 600;
+}
+
+/* The local list renders the headline as a <button> so it is keyboard-operable. Without this
+   reset the browser's default button chrome (buttonface background + border) painted light text
+   on a light box and the headline was effectively invisible. */
+.article-headline {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  color: #e8ecf4;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.article-headline:hover {
+  color: #6ea8fe;
+  text-decoration: underline;
+}
+
+.article-snippet {
+  color: #8b93a7;
+  font-size: 13px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-time,
+.article-mentions {
+  font-size: 11px;
+  color: #6c7688;
+}
+
+.article-detail-link {
+  font-size: 11px;
+  color: #6c7688;
+  text-decoration: none;
+}
+
+.article-detail-link:hover {
+  color: #6ea8fe;
+}
+
+/* Fixed square thumbnail — the article list must never let an image dictate row height. */
+.article-thumb {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #10141f;
+}
+
+.article-detail-card {
+  background: #10141f;
+  border: 1px solid #1c212c;
+}
+
+.article-detail-img {
+  max-height: 220px;
+  object-fit: cover;
+}
+
+.article-detail-title {
+  color: #f2f4f8;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.article-signal {
+  font-size: 11px;
+  color: #8b93a7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.article-signal strong {
+  color: #6ea8fe;
+}
+
+/* ---------- Map ---------- */
+
+.leaflet-container {
+  background: #0d1b2e;
+}
+
+/* Leaflet vector paths are keyboard-focusable, so clicking a country made the browser draw its
+   default focus ring — which around an SVG path renders as a rectangle bounding box, not the
+   country outline. Selection is already conveyed by the amber stroke. */
+.leaflet-interactive:focus,
+.leaflet-interactive:focus-visible {
+  outline: none;
+}
+
+.map-tooltip {
+  background: #10141f;
+  border: 1px solid #2c3446;
+  color: #e8ecf4;
+  font-size: 12px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.map-tooltip::before {
+  border-top-color: #2c3446;
+}
+
+/* Countries mid-crawl breathe so it's obvious which one the crawler is working on. */
+@keyframes country-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.leaflet-interactive[stroke-dasharray] {
+  animation: country-breathe 1.6s ease-in-out infinite;
+}
+
+/* ---------- Crawler loader ---------- */
+
+.crawler-loader {
+  padding: 8px 0;
+}
+
+.crawler-radar {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(110, 168, 254, 0.15), transparent 70%);
+  border: 1px solid #232838;
+}
+
+.crawler-radar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 168, 254, 0.4);
+  animation: radar-pulse 2s ease-out infinite;
+}
+
+.crawler-radar-ring.delay {
+  animation-delay: 1s;
+}
+
+.crawler-radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(110, 168, 254, 0.7) 40deg, transparent 90deg);
+  animation: spin 1.4s linear infinite;
+}
+
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.crawler-loader-title {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #6ea8fe;
+}
+
+.crawler-loader-sub {
+  font-size: 12px;
+  color: #6c7688;
+  margin-top: 3px;
+}
+
+.crawler-progress {
+  height: 6px;
+  background: #10141f;
+  border: 1px solid #1c212c;
+}
+
+.crawler-progress-label {
+  font-size: 11px;
+  color: #6c7688;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.crawler-source-log {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.crawler-source-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  color: #6c7688;
+}
+
+.crawler-source-row.searching {
+  color: #e4e7ee;
+  background: rgba(110, 168, 254, 0.08);
+  border-color: #2c4870;
+}
+
+.crawler-source-row.done {
+  color: #9aa2b2;
+}
+
+.crawler-source-icon {
+  width: 14px;
+  flex-shrink: 0;
+  text-align: center;
+  color: #7ee787;
+}
+
+.crawler-source-row.searching .crawler-source-icon {
+  color: #6ea8fe;
+}
+
+.crawler-source-row.pending .crawler-source-icon {
+  color: #3a3f4d;
+}
+
+.crawler-source-domain {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* ---------- Country Pulse ---------- */
+
+.pulse-panel {
+  background: #10141f;
+  border: 1px solid #1c212c;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.pulse-flag-img {
+  width: 46px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #232838;
+  flex-shrink: 0;
+}
+
+.pulse-flag-fallback {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #8b93a7;
+}
+
+.pulse-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.pulse-status.good {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  border: 1px solid #235c31;
+}
+
+.pulse-status.warn {
+  background: rgba(255, 209, 102, 0.14);
+  color: #ffd166;
+  border: 1px solid #5c4a1c;
+}
+
+.pulse-status.bad {
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+  border: 1px solid #6b2626;
+}
+
+.pulse-status.none {
+  background: rgba(255, 255, 255, 0.05);
+  color: #8b93a7;
+  border: 1px solid #232838;
+}
+
+.pulse-overall-score {
+  font-size: 30px;
+  font-weight: 700;
+  color: #f2f4f8;
+  line-height: 1;
+}
+
+.pulse-overall-max {
+  font-size: 13px;
+  color: #6c7688;
+}
+
+/* Auto-fit so the five cards sit in one row on a wide panel and reflow when it's dragged in. */
+.pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+/* Lighter than .brief-body behind it, or the cards would vanish into their own container. */
+.pulse-card {
+  background: #141926;
+  border: 1px solid #1c212c;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.pulse-card-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8b93a7;
+  margin-bottom: 8px;
+}
+
+.pulse-card-score {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f2f4f8;
+  line-height: 1;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.pulse-dot.good {
+  background: #22c55e;
+}
+.pulse-dot.warn {
+  background: #f5b942;
+}
+.pulse-dot.bad {
+  background: #ef4444;
+}
+.pulse-dot.none {
+  background: #3a3f4d;
+}
+
+.pulse-metric {
+  font-size: 11.5px;
+  padding: 2px 0;
+}
+
+.pulse-metric-label {
+  color: #8b93a7;
+}
+
+.pulse-metric-value {
+  color: #dbe1ec;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pulse-arrow {
+  margin-left: 4px;
+  color: #6c7688;
+}
+.pulse-arrow.good {
+  color: #4ade80;
+}
+.pulse-arrow.bad {
+  color: #f87171;
+}
+
+.pulse-trend {
+  font-size: 11px;
+  font-weight: 600;
+}
+.pulse-trend.good {
+  color: #4ade80;
+}
+.pulse-trend.bad {
+  color: #fb923c;
+}
+.pulse-trend.muted {
+  color: #8b93a7;
+}
+
+.pulse-strip-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6c7688;
+}
+
+.pulse-strip-item .good {
+  color: #4ade80;
+}
+.pulse-strip-item .bad {
+  color: #fb923c;
+}
+.pulse-strip-item .muted {
+  color: #8b93a7;
+}
+
+.pulse-disclosure {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #6c7688;
+}
+
+/* ---------- Country brief: header + expandable row stack ---------- */
+
+/* Wraps because the panel is user-resizable: below roughly 320px the verdict block drops to its
+   own line instead of colliding with the region eyebrow. */
+.brief-head {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #1c212c;
+}
+
+.brief-id {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+
+.brief-eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #6c7688;
+  margin-bottom: 3px;
+}
+
+.brief-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f2f4f8;
+  line-height: 1.15;
+  margin: 0 0 3px;
+}
+
+/* nowrap: without it a narrow panel breaks "GDP $3.96T · 2025" across four lines. */
+.brief-gdp {
+  font-size: 12px;
+  color: #8b93a7;
+  white-space: nowrap;
+}
+
+.brief-gdp-year {
+  color: #5b6478;
+}
+
+/* Pushed right and kept as one unit: the score reads as the pill's value, not a stray number. */
+.brief-verdict {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.brief-overall {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.brief-section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #6c7688;
+  margin-bottom: 8px;
+}
+
+.brief-stack {
+  border: 1px solid #1c212c;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Every row — static or toggle — shares this box so labels align on one left edge.
+   Wraps so a long value block moves under its label rather than squeezing it. */
+.brief-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  width: 100%;
+  padding: 11px 14px;
+  background: none;
+  border: none;
+  color: inherit;
+  text-align: left;
+}
+
+.brief-row + .brief-row,
+.brief-body + .brief-row {
+  border-top: 1px solid #1c212c;
+}
+
+.brief-row-toggle {
+  cursor: pointer;
+}
+
+.brief-row-toggle:hover {
+  background: #141926;
+}
+
+.brief-row-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8b93a7;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brief-row-toggle:hover .brief-row-label,
+.brief-row-toggle:hover .brief-chevron {
+  color: #a5f3fc;
+}
+
+/* Meta text takes the slack so the chevron always lands on the right edge. */
+.brief-row-meta {
+  margin-left: auto;
+  font-size: 11px;
+  color: #5b6478;
+  white-space: nowrap;
+}
+
+.brief-chevron {
+  font-size: 11px;
+  color: #6c7688;
+  transition: color 0.15s ease;
+  flex-shrink: 0;
+}
+
+/* flex-basis, not 100%: the chips sit beside the label on a wide panel and drop beneath it
+   only once there is less than ~150px left for them. */
+.brief-momentum {
+  flex: 1 1 150px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 11.5px;
+  color: #b8bfcf;
+}
+
+/* Expanded content is inset to the row's text column and tinted so it reads as a child. */
+.brief-body {
+  padding: 14px;
+  border-top: 1px solid #1c212c;
+  background: #0d1119;
+}
+
+/* ---------- Government & Sectors ---------- */
+
+.profile-leaders,
+.profile-sectors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.profile-leader {
+  background: #141926;
+  border: 1px solid #1c212c;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.profile-leader-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b93a7;
+  margin-bottom: 4px;
+}
+
+.profile-leader-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f2f4f8;
+  line-height: 1.25;
+}
+
+.profile-leader-party {
+  font-size: 12px;
+  color: #6ea8fe;
+  margin-top: 2px;
+}
+
+.profile-leader-office,
+.profile-leader-empty {
+  font-size: 10.5px;
+  color: #6c7688;
+  margin-top: 3px;
+}
+
+.profile-leader-since {
+  font-size: 10.5px;
+  color: #94a3b8;
+  margin-top: 5px;
+}
+
+.profile-hos {
+  font-size: 12px;
+  color: #c3cad8;
+}
+
+.profile-hos .profile-leader-title {
+  display: inline;
+  margin-right: 4px;
+}
+
+.profile-section-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b93a7;
+  margin-bottom: 6px;
+}
+
+.profile-share {
+  margin-bottom: 6px;
+}
+
+.profile-share-label {
+  font-size: 11.5px;
+  color: #b8bfcf;
+}
+
+.profile-share-value {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e4e7ee;
+}
+
+.profile-share-track {
+  height: 4px;
+  background: #161b26;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.profile-share-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3a6ea5, #6ea8fe);
+}
+
+.profile-fastest {
+  font-size: 12px;
+  color: #c3cad8;
+}
+
+.profile-fastest-value {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.profile-empty {
+  font-size: 11.5px;
+  color: #6c7688;
+}
+
+/* ---------- News Memory drawer ---------- */
+
+.news-memory-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 14, 0.65);
+  z-index: 3000;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.news-memory {
+  width: 360px;
+  max-width: 92vw;
+  background: #0d111a;
+  border-left: 1px solid #1c212c;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.45);
+}
+
+.memory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #1c212c;
+  flex-shrink: 0;
+}
+
+.memory-brain {
+  font-size: 22px;
+}
+
+.memory-title {
+  font-weight: 700;
+  color: #f2f4f8;
+  font-size: 14px;
+}
+
+.memory-subtitle {
+  font-size: 11px;
+  color: #6c7688;
+}
+
+.memory-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.memory-footer {
+  padding: 12px 16px;
+  border-top: 1px solid #1c212c;
+  flex-shrink: 0;
+}
+
+.memory-item {
+  border-bottom: 1px solid #161b26;
+  padding: 4px 0 10px;
+}
+
+.memory-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #e4e7ee;
+  padding: 10px 16px 2px;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.memory-item-header:hover {
+  background: rgba(110, 168, 254, 0.06);
+}
+
+.memory-chevron {
+  color: #6c7688;
+  font-size: 11px;
+}
+
+.memory-flag {
+  font-size: 16px;
+}
+
+.memory-name {
+  flex: 1;
+}
+
+.memory-count {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6ea8fe;
+  background: rgba(110, 168, 254, 0.12);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.memory-item-sub {
+  font-size: 10.5px;
+  color: #6c7688;
+  padding: 0 16px 0 48px;
+}
+
+.memory-editor {
+  padding: 10px 16px 4px 16px;
+}
+
+.memory-source-list {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+.memory-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #10141f;
+  border: 1px solid #1c212c;
+  margin-bottom: 5px;
+}
+
+.memory-source-icon {
+  color: #ff9f43;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.memory-source-host {
+  flex: 1;
+  font-size: 11.5px;
+  color: #c3cad8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-source-remove {
+  background: transparent;
+  border: none;
+  color: #6c7688;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.memory-source-remove:hover {
+  color: #f87171;
+}
+
+.memory-source-empty {
+  font-size: 11.5px;
+  color: #6c7688;
+  padding: 4px 0;
+}
+
+.memory-input {
+  background: #10141f;
+  border-color: #232838;
+  color: #d8dce6;
+  font-size: 11.5px;
+}
+
+.memory-input:focus {
+  background: #10141f;
+  color: #d8dce6;
+  border-color: #2c4870;
+  box-shadow: none;
+}
+
+/* ---------- Local view (Leaflet story map) ---------- */
+
+.region-search {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  display: flex;
+  gap: 6px;
+}
+
+.region-search input {
+  padding: 7px 11px;
+  border-radius: 4px;
+  border: 1px solid #232838;
+  background: #10141f;
+  color: #d8dce6;
+  font-size: 12px;
+  width: 210px;
+}
+
+.region-search button {
+  padding: 7px 13px;
+  border-radius: 4px;
+  border: 1px solid #232838;
+  background: #141925;
+  color: #6ea8fe;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.region-search-error {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  background: #241014;
+  border: 1px solid #5c2229;
+  color: #ff9aa6;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  max-width: 260px;
+}
+
+.reporter-panel {
+  padding: 16px;
+}
+
+.reporter-panel.empty {
+  color: #6c7688;
+  text-align: center;
+}
+
+.category-panel {
+  border-top: 1px solid #1c212c;
+  padding: 14px 16px;
+}
+
+.section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6c7688;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.story-card {
+  background: #10141f;
+  border: 1px solid #1c212c;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.story-card.lead {
+  border-color: #2c4870;
+}
+
+.story-card img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.headline {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.3;
+  color: #f2f4f8;
+}
+
+.headline-sm {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  line-height: 1.35;
+  color: #e4e7ee;
+}
+
+.headline-link {
+  color: #e4e7ee;
+  text-decoration: none;
+}
+
+.headline-link:hover {
+  color: #6ea8fe;
+  text-decoration: underline;
+}
+
+.story-points {
+  margin: 8px 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #b8bfcf;
+}
+
+.story-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.badge-category {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.story-time {
+  font-size: 11px;
+  color: #5b6376;
+  margin-left: auto;
+}
+
+.story-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.source-chip {
+  font-size: 10px;
+  color: #6c7688;
+  background: #141925;
+  border: 1px solid #1c212c;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.source-chip:hover {
+  color: #6ea8fe;
+  border-color: #2c4870;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  margin: 4px 6px 4px 0;
+  border-radius: 4px;
+  background: #10141f;
+  border: 1px solid #1c212c;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.category-chip.enabled {
+  border-color: #6ea8fe;
+  color: #6ea8fe;
+  background: rgba(110, 168, 254, 0.1);
+}
+
+.chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pulse-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dot-color);
+  box-shadow: 0 0 12px 2px var(--dot-color);
+  position: relative;
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--dot-color);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.marker-cluster {
+  background: rgba(110, 168, 254, 0.18);
+}
+
+.marker-cluster div {
+  background: rgba(110, 168, 254, 0.55);
+  color: #0a0d14;
+  font-weight: 700;
+}
+
+.map-timeline {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  background: rgba(10, 13, 20, 0.92);
+  border: 1px solid #1c212c;
+  border-radius: 6px;
+  max-height: 40%;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-timeline-preview {
+  padding: 10px 14px;
+  border-bottom: 1px solid #1c212c;
+  font-size: 12px;
+}
+
+.map-timeline-days {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 10px 14px;
+}
+
+.timeline-day {
+  flex-shrink: 0;
+  min-width: 64px;
+}
+
+.timeline-day-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #6c7688;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+.timeline-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 80px;
+}
+
+.timeline-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+/* ---------- Responsive: phone / tablet / desktop ----------
+   The shell is a horizontal split (map · drag handle · panel) sized by an inline percentage
+   from the drag handler in App.tsx. That inline style is why the phone rules below need
+   !important — a stylesheet width cannot otherwise beat it. */
+
+/* Tablet: keep the split, but stop a dragged width from squeezing the panel below a readable
+   column. min-width outranks the inline width without needing !important. */
+@media (max-width: 1023px) {
+  .right-panel {
+    min-width: 300px;
+  }
+}
+
+/* Phone: side-by-side stops working at this width, so stack map over panel. */
+@media (max-width: 767px) {
+  /* The navbar row is flex-nowrap for desktop; on a phone the always-visible controls need to be
+     allowed onto a second line rather than overflowing off-screen. The tightened padding, gap and
+     button metrics below are what keep them on one line at 375px so the wrap is only a fallback. */
+  .app-navbar .container-fluid {
+    flex-wrap: wrap !important;
+    gap: 0.375rem !important;
+  }
+
+  .app-navbar {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .view-toggle .btn {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .layout {
+    flex-direction: column;
+  }
+
+  /* Height tracks the map's own aspect ratio, not an arbitrary vh slice. Fitted to the
+     WORLD_BOUNDS in WorldMap.tsx, the rendered world is about 0.66x its width, so a taller box
+     just pads ocean above and below it. Capped at 45vh so the article list stays in view. */
+  .map-panel {
+    /* !important beats Bootstrap's .flex-grow-1 utility on this element, which would otherwise
+       stretch the map to fill the column and reintroduce the empty ocean. */
+    flex: 0 0 auto !important;
+    height: min(45vh, 66vw);
+    min-height: 180px;
+  }
+
+  .right-panel {
+    width: 100% !important;
+    min-width: 0;
+    flex: 1 1 auto;
+    border-left: none;
+    border-top: 1px solid #1c212c;
+  }
+
+  /* Column resizing is meaningless once stacked, and the handle is mouse-only anyway
+     (onMouseDown, no touch equivalent). */
+  .panel-divider {
+    display: none;
+  }
+
+  /* Touch targets: 11px padding gives a ~38px row, under the 44px comfortable minimum. */
+  .brief-row {
+    padding: 14px;
+  }
+
+  .brief-name {
+    font-size: 20px;
+  }
+
+  .pulse-overall-score {
+    font-size: 26px;
+  }
+
+  /* One column: two 150px cards plus gutters overflow a phone-width panel. */
+  .pulse-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-leaders,
+  .profile-sectors {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Local view: region brief + incident flags ---------- */
+
+/* Story / flagged counts sit where the world view puts its status pill and score. */
+.local-counts {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.local-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.local-count-v {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #f2f4f8;
+}
+
+/* Red only when there is something to flag — a zero in alarm red reads as an alert. */
+.local-count-v.flagged {
+  color: #f87171;
+}
+
+.local-count-l {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #6c7688;
+  margin-top: 2px;
+}
+
+.pulse-strip-item.muted-item {
+  color: #6c7688;
+}
+
+.region-known-for {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #b8bfcf;
+  margin: 0;
+}
+
+/* Incident tag on an article row — semantic colour, distinct from the blue accent. */
+.incident-tag {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  border-radius: 2px;
+  border: 1px solid;
+}
+
+.incident-tag.crime {
+  color: #f87171;
+  border-color: #6b2626;
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.incident-tag.accident {
+  color: #fb923c;
+  border-color: #6b4526;
+  background: rgba(251, 146, 60, 0.14);
+}
+
+.incident-tag.fire {
+  color: #ffd166;
+  border-color: #5c4a1c;
+  background: rgba(255, 209, 102, 0.14);
+}
+
+/* Leaflet divIcons carry a default white background; these must be transparent. */
+.incident-marker,
+.pulse-marker {
+  background: transparent;
+  border: none;
+}
+
+/* Drop shadow keeps the flag readable over both dark land and lit streets. */
+.incident-marker svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+}
+
+.memory-item-header.as-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 10px 12px 0;
+  color: inherit;
+  text-align: left;
+}
+
+.memory-active-tag {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #4ade80;
+  border: 1px solid #235c31;
+  background: rgba(34, 197, 94, 0.14);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+/* Band colours for the Region Brief. Semantic, and deliberately not the blue accent:
+   red = worse / denser than the benchmark, green = better / sparser, cyan = within 10% of it. */
+.pulse-strip-item.band-below,
+.pulse-strip-item.band-dense {
+  color: #f87171;
+}
+
+.pulse-strip-item.band-above,
+.pulse-strip-item.band-sparse {
+  color: #4ade80;
+}
+
+.pulse-strip-item.band-similar,
+.pulse-strip-item.band-typical {
+  color: #22d3ee;
+}
+
+.pulse-strip-item.band-none {
+  color: #b8bfcf;
+}
+
+.band-note {
+  color: #6c7688;
+  font-size: 10.5px;
+  margin-left: 6px;
+}
+
+/* Placeholder keeps the thumbnail column aligned when a source supplies no image. */
+.article-thumb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #1c212c;
+  color: #2c3446;
+  font-size: 22px;
+}
+
+/* ---------- Local map legend ---------- */
+
+.map-legend {
+  position: absolute;
+  left: 10px;
+  bottom: 58px;
+  z-index: 500;
+  background: rgba(13, 17, 25, 0.9);
+  border: 1px solid #1c212c;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 11px;
+  color: #b8bfcf;
+  max-width: 260px;
+  pointer-events: none;
+}
+
+.map-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.map-legend-row + .map-legend-row {
+  margin-top: 6px;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legend-swatch.boundary {
+  background: #6ea8fe;
+}
+
+.legend-swatch.corridor {
+  background: #fb923c;
+}
+
+.legend-sub {
+  flex-basis: 100%;
+  color: #6c7688;
+  font-size: 10px;
+  padding-left: 20px;
+}
+
+/* ---------- Map hover bubble ---------- */
+
+/* Leaflet paints its own tooltip chrome; this strips it so the bubble below is the only card. */
+.leaflet-tooltip.map-bubble-tip {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  white-space: normal;
+}
+
+.leaflet-tooltip.map-bubble-tip::before {
+  display: none;
+}
+
+.map-bubble {
+  width: 236px;
+  background: #10141f;
+  border: 1px solid #2c3446;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+
+/* The speech-bubble tail. Drawn on the card rather than Leaflet's own caret so it inherits the
+   card's border and background exactly. */
+.map-bubble::after,
+.map-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 18px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #10141f;
+}
+
+.map-bubble::before {
+  bottom: -9px;
+  border-top-color: #2c3446;
+}
+
+.map-bubble-img {
+  width: 100%;
+  height: 116px;
+  object-fit: cover;
+  display: block;
+  background: #0b0f17;
+}
+
+.map-bubble-body {
+  padding: 9px 11px 11px;
+}
+
+.map-bubble-headline {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #f2f4f8;
+}
+
+.map-bubble-where {
+  font-size: 10.5px;
+  color: #8b93a7;
+  margin-top: 5px;
+  line-height: 1.35;
+}
+
+.map-bubble-tag {
+  display: inline-block;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-bottom: 5px;
+  border: 1px solid;
+}
+
+.map-bubble-tag.crime {
+  color: #f87171;
+  border-color: #6b2626;
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.map-bubble-tag.accident {
+  color: #fb923c;
+  border-color: #6b4526;
+  background: rgba(251, 146, 60, 0.16);
+}
+
+.map-bubble-tag.fire {
+  color: #ffd166;
+  border-color: #5c4a1c;
+  background: rgba(255, 209, 102, 0.16);
+}
